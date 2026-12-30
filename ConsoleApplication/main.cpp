@@ -42,7 +42,7 @@ void printMatrix(const std::string& title, const Matrix<int>& matrix);
  *  @param cols Количество столбцов.
  *  @param generator Способ заполнения.
  */
-void runExercises(std::size_t rows, std::size_t cols, const Generator& generator);
+void runExercises(const std::size_t rows, const std::size_t cols, const Generator& generator);
 
 /** @brief Точка входа: выбор размера и генератора.
  *  @return Код завершения программы.
@@ -83,20 +83,20 @@ int main()
                 {
                     throw std::invalid_argument("Неверные границы");
                 }
-                RandomGenerator generator(min, max);
+                const RandomGenerator generator(min, max);
                 runExercises(rows, cols, generator);
                 break;
             }
             case FillMode::Keyboard:
             {
                 std::cout << "Вводите числа по строкам. Для каждого задания — отдельная матрица.\n";
-                IStreamGenerator generator(std::cin);
+                const IStreamGenerator generator(std::cin);
                 runExercises(rows, cols, generator);
                 break;
             }
             case FillMode::Zeros:
             {
-                ZeroGenerator generator;
+                const ZeroGenerator generator;
                 runExercises(rows, cols, generator);
                 break;
             }
@@ -108,7 +108,7 @@ int main()
                 {
                     throw std::invalid_argument("Неверное число");
                 }
-                ConstGenerator generator(value);
+                const ConstGenerator generator(value);
                 runExercises(rows, cols, generator);
                 break;
             }
@@ -147,7 +147,7 @@ void printMatrix(const std::string& title, const Matrix<int>& matrix)
     }
 }
 
-void runExercises(std::size_t rows, std::size_t cols, const Generator& generator)
+void runExercises(const std::size_t rows, const std::size_t cols, const Generator& generator)
 {
     Matrix<int> first(rows, cols);
     std::cout << "\nЗадание 1. Заполнение матрицы\n";
@@ -163,7 +163,7 @@ void runExercises(std::size_t rows, std::size_t cols, const Generator& generator
     task2.solve();
     printMatrix("Удалены столбцы с четным первым элементом", second);
 
-    Matrix<int> copy(second);
+    const Matrix<int> copy(second);
     Matrix<int> assigned;
     assigned = copy;
     printMatrix("Копия результата", assigned);

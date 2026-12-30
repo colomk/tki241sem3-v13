@@ -1,6 +1,6 @@
 #include "ConstGenerator.h"
 
-miit::algebra::ConstGenerator::ConstGenerator(int value)
+miit::algebra::ConstGenerator::ConstGenerator(const int value)
     : value(value)
 {
 }

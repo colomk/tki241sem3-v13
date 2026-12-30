@@ -1,13 +1,18 @@
 #pragma once
-#include "ConstGenerator.h"
+#include "Generator.h"
 
 namespace miit::algebra
 {
-    /** @brief Генератор нулей. */
-    class ZeroGenerator : public ConstGenerator
+    /** @brief Конкретный генератор нулей. */
+    class ZeroGenerator : public Generator
     {
     public:
-        /** @brief Создать генератор со значением 0. */
+        /** @brief Создать генератор нулей. */
         ZeroGenerator();
+
+        /** @brief Получить очередное число.
+         *  @return Ноль.
+         */
+        int generate() const override;
     };
 }

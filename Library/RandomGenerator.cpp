@@ -1,7 +1,7 @@
 #include "RandomGenerator.h"
 #include <stdexcept>
 
-miit::algebra::RandomGenerator::RandomGenerator(int min, int max)
+miit::algebra::RandomGenerator::RandomGenerator(const int min, const int max)
     : engine(std::random_device{}())
 {
     if (min > max)

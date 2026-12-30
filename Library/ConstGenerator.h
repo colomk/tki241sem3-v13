@@ -13,7 +13,7 @@ namespace miit::algebra
         /** @brief Создать генератор.
          *  @param value Значение для заполнения.
          */
-        explicit ConstGenerator(int value);
+        explicit ConstGenerator(const int value);
 
         /** @brief Получить постоянное значение.
          *  @return Значение, переданное конструктору.

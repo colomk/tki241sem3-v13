@@ -17,7 +17,7 @@ namespace miit::algebra
          *  @param max Верхняя граница включительно.
          *  @throws std::invalid_argument Если min > max.
          */
-        RandomGenerator(int min, int max);
+        RandomGenerator(const int min, const int max);
 
         /** @brief Получить случайное число.
          *  @return Число из заданного интервала.

@@ -9,8 +9,8 @@ namespace miit::algebra
     Matrix<T>::Matrix() = default;
 
     template<typename T>
-    Matrix<T>::Matrix(std::size_t rows, std::size_t cols)
-        : data(rows, std::vector<T>(cols)), columns(cols)
+    Matrix<T>::Matrix(const std::size_t rows, const std::size_t cols)
+        : data(rows, std::vector<T>(cols)), rows(rows), columns(cols)
     {
     }
 
@@ -19,9 +19,10 @@ namespace miit::algebra
 
     template<typename T>
     Matrix<T>::Matrix(Matrix&& other) noexcept
-        : data(std::move(other.data)), columns(other.columns)
+        : data(std::move(other.data)), rows(other.rows), columns(other.columns)
     {
         other.data.clear();
+        other.rows = 0;
         other.columns = 0;
     }
 
@@ -37,8 +38,10 @@ namespace miit::algebra
         if (this != &other)
         {
             data = std::move(other.data);
+            rows = other.rows;
             columns = other.columns;
             other.data.clear();
+            other.rows = 0;
             other.columns = 0;
         }
         return *this;
@@ -47,7 +50,7 @@ namespace miit::algebra
     template<typename T>
     std::size_t Matrix<T>::getRows() const
     {
-        return data.size();
+        return rows;
     }
 
     template<typename T>
@@ -57,13 +60,13 @@ namespace miit::algebra
     }
 
     template<typename T>
-    std::vector<T>& Matrix<T>::operator[](std::size_t row)
+    std::vector<T>& Matrix<T>::operator[](const std::size_t row)
     {
         return data.at(row);
     }
 
     template<typename T>
-    const std::vector<T>& Matrix<T>::operator[](std::size_t row) const
+    const std::vector<T>& Matrix<T>::operator[](const std::size_t row) const
     {
         return data.at(row);
     }
@@ -71,7 +74,7 @@ namespace miit::algebra
     template<typename T>
     bool Matrix<T>::operator==(const Matrix& other) const
     {
-        return columns == other.columns && data == other.data;
+        return rows == other.rows && columns == other.columns && data == other.data;
     }
 
     template<typename T>
@@ -87,7 +90,7 @@ namespace miit::algebra
     }
 
     template<typename T>
-    void Matrix<T>::removeColumn(std::size_t column)
+    void Matrix<T>::removeColumn(const std::size_t column)
     {
         if (column >= columns)
         {

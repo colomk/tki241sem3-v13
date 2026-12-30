@@ -11,6 +11,7 @@
 #include <initializer_list>
 #include <limits>
 #include <utility>
+#include <type_traits>
 
 using namespace miit::algebra;
 
@@ -21,10 +22,10 @@ namespace
 }
 
 /** @brief Проверить условие теста и записать результат. */
-void check(bool condition, const char* name);
+void check(const bool condition, const char* const name);
 
 /** @brief Построить матрицу для сравнения в тестах. */
-Matrix<int> makeMatrix(std::initializer_list<std::initializer_list<int>> rows);
+Matrix<int> makeMatrix(const std::initializer_list<std::initializer_list<int>> rows);
 
 /** @brief Проверить конструкторы, операторы и изменение размера. */
 void testMatrix();
@@ -49,7 +50,7 @@ int main()
     return failed == 0 ? 0 : 1;
 }
 
-void check(bool condition, const char* name)
+void check(const bool condition, const char* const name)
 {
     if (condition)
     {
@@ -63,7 +64,7 @@ void check(bool condition, const char* name)
     }
 }
 
-Matrix<int> makeMatrix(std::initializer_list<std::initializer_list<int>> rows)
+Matrix<int> makeMatrix(const std::initializer_list<std::initializer_list<int>> rows)
 {
     const std::size_t cols = rows.size() == 0 ? 0 : rows.begin()->size();
     Matrix<int> matrix(rows.size(), cols);
@@ -142,18 +143,21 @@ void testMatrix()
 
 void testGenerators()
 {
+    check(std::is_abstract<Generator>::value, "Generator is abstract");
+    check(std::is_abstract<Exercise>::value, "Exercise is abstract");
+    check(!std::is_abstract<ZeroGenerator>::value, "ZeroGenerator is concrete");
     Matrix<int> matrix(2, 2);
-    ConstGenerator constant(4);
+    const ConstGenerator constant(4);
     matrix.fill(constant);
     check(matrix == makeMatrix({{4, 4}, {4, 4}}), "Constant generator");
 
-    ZeroGenerator zero;
+    const ZeroGenerator zero;
     matrix.fill(zero);
     check(matrix == Matrix<int>(2, 2), "Zero generator");
 
     constexpr int min = -5;
     constexpr int max = 5;
-    RandomGenerator random(min, max);
+    const RandomGenerator random(min, max);
     matrix.fill(random);
     bool inRange = true;
     for (std::size_t i = 0; i < matrix.getRows(); ++i)
@@ -164,7 +168,7 @@ void testGenerators()
         }
     }
     check(inRange, "Random generator range");
-    RandomGenerator fixed(3, 3);
+    const RandomGenerator fixed(3, 3);
     matrix.fill(fixed);
     check(matrix == makeMatrix({{3, 3}, {3, 3}}), "Random generator equal bounds");
 
@@ -174,7 +178,7 @@ void testGenerators()
     check(thrown, "Invalid random range");
 
     std::istringstream input("1 2 -3 4");
-    IStreamGenerator stream(input);
+    const IStreamGenerator stream(input);
     matrix.fill(stream);
     check(matrix == makeMatrix({{1, 2}, {-3, 4}}), "Stream generator");
     thrown = false;
@@ -187,7 +191,7 @@ void testTask1()
 {
     Matrix<int> matrix(3, 3);
     std::istringstream input("2 -4 0 -7 5 -9 4 -8 6");
-    IStreamGenerator generator(input);
+    const IStreamGenerator generator(input);
     Task1 task(matrix, generator);
     check(matrix == makeMatrix({{2, -4, 0}, {-7, 5, -9}, {4, -8, 6}}),
         "Exercise constructor fills matrix");
@@ -198,19 +202,19 @@ void testTask1()
 
     Matrix<int> tie(3, 1);
     std::istringstream tieInput("-8 8 2");
-    IStreamGenerator tieGenerator(tieInput);
+    const IStreamGenerator tieGenerator(tieInput);
     Task1 tieTask(tie, tieGenerator);
     tieTask.solve();
     check(tie == makeMatrix({{-8}, {-8}, {-8}}), "Task1: first maximum on tie");
 
     Matrix<int> odd(2, 2);
     std::istringstream oddInput("1 -3 7 5");
-    IStreamGenerator oddGenerator(oddInput);
+    const IStreamGenerator oddGenerator(oddInput);
     Task1 oddTask(odd, oddGenerator);
     oddTask.solve();
     check(odd == makeMatrix({{1, -3}, {7, 5}}), "Task1: no even numbers");
 
-    ZeroGenerator zero;
+    const ZeroGenerator zero;
     Matrix<int> zeros(2, 2);
     Task1 zeroTask(zeros, zero);
     zeroTask.solve();
@@ -219,7 +223,7 @@ void testTask1()
     const int minimum = std::numeric_limits<int>::min();
     Matrix<int> extreme(2, 1);
     std::istringstream extremeInput(std::to_string(minimum) + " 2");
-    IStreamGenerator extremeGenerator(extremeInput);
+    const IStreamGenerator extremeGenerator(extremeInput);
     Task1 extremeTask(extreme, extremeGenerator);
     extremeTask.solve();
     check(extreme == makeMatrix({{minimum}, {minimum}}), "Task1: INT_MIN modulus");
@@ -234,26 +238,26 @@ void testTask2()
 {
     Matrix<int> matrix(2, 5);
     std::istringstream input("2 0 -3 4 5 10 11 12 13 14");
-    IStreamGenerator generator(input);
+    const IStreamGenerator generator(input);
     Task2 task(matrix, generator);
     task.solve();
     check(matrix == makeMatrix({{-3, 5}, {12, 14}}),
         "Task2: adjacent, zero and even first elements");
 
     Matrix<int> all(2, 3);
-    ConstGenerator even(-2);
+    const ConstGenerator even(-2);
     Task2 allTask(all, even);
     allTask.solve();
     check(all == Matrix<int>(2, 0), "Task2: all columns removed");
 
     Matrix<int> none(2, 2);
-    ConstGenerator odd(3);
+    const ConstGenerator odd(3);
     Task2 noneTask(none, odd);
     noneTask.solve();
     check(none == makeMatrix({{3, 3}, {3, 3}}), "Task2: no columns removed");
 
     Matrix<int> single(1, 1);
-    ZeroGenerator zero;
+    const ZeroGenerator zero;
     Task2 singleTask(single, zero);
     singleTask.solve();
     check(single == Matrix<int>(1, 0), "Task2: single column");

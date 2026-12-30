@@ -7,7 +7,7 @@ namespace miit::algebra
     {
     public:
         /** @brief Виртуальный деструктор. */
-        virtual ~Generator() = 0;
+        virtual ~Generator() = default;
 
         /** @brief Получить очередное число.
          *  @return Целое число.

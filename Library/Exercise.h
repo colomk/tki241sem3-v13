@@ -9,7 +9,7 @@ namespace miit::algebra
     {
     protected:
         Matrix<int>& matrix;
-        const Generator& generator;
+        const Generator* const generator; // Указатель на существующий генератор-наследник.
 
     public:
         /** @brief Связать объекты и заполнить матрицу.

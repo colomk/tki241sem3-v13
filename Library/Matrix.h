@@ -14,6 +14,7 @@ namespace miit::algebra
     {
     private:
         std::vector<std::vector<T>> data;
+        std::size_t rows = 0;
         std::size_t columns = 0;
 
     public:
@@ -24,7 +25,7 @@ namespace miit::algebra
          *  @param rows Количество строк.
          *  @param cols Количество столбцов.
          */
-        Matrix(std::size_t rows, std::size_t cols);
+        Matrix(const std::size_t rows, const std::size_t cols);
 
         /** @brief Конструктор копирования.
          *  @param other Исходная матрица.
@@ -65,13 +66,13 @@ namespace miit::algebra
          *  @param row Индекс строки (начиная с нуля).
          *  @return Ссылка на строку. Не изменяйте ее размер напрямую.
          */
-        std::vector<T>& operator[](std::size_t row);
+        std::vector<T>& operator[](const std::size_t row);
 
         /** @brief Доступ к строке константной матрицы.
          *  @param row Индекс строки.
          *  @return Константная ссылка на строку.
          */
-        const std::vector<T>& operator[](std::size_t row) const;
+        const std::vector<T>& operator[](const std::size_t row) const;
 
         /** @brief Сравнить размеры и элементы двух матриц.
          *  @param other Сравниваемая матрица.
@@ -88,7 +89,7 @@ namespace miit::algebra
          *  @param column Индекс удаляемого столбца.
          *  @throws std::out_of_range Если индекс неверный.
          */
-        void removeColumn(std::size_t column);
+        void removeColumn(const std::size_t column);
 
         /** @brief Представить содержимое в виде строки.
          *  @return Строки матрицы, разделенные переводом строки.
